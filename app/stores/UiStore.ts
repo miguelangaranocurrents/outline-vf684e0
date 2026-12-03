@@ -410,6 +410,9 @@ class UiStore {
       this.secondaryRightSidebar = panel;
     } else {
       this.rightSidebar = panel;
+      // Persist so that the open state is not restored from a stale value
+      // after a reload.
+      this.persist();
     }
   };
 
